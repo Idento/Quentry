@@ -34,11 +34,11 @@ Tapez ensuite la phrase de 6 mots (ou l'ancien PIN). Vos notes arrivent dans un 
 
 ### Le programme Windows
 
-Téléchargez `Quentry-Recovery-2.0.0.exe` sur la page [Releases](https://github.com/Idento/Quentry/releases/latest) et
+Téléchargez [`Quentry-Recovery-2.0.0.exe`](https://github.com/Idento/Quentry/raw/main/Quentry-Recovery-2.0.0.exe) et
 lancez-le. Il n'y a rien à installer.
 
 Pour vérifier que le fichier est bien celui publié ici, tapez `certutil -hashfile Quentry-Recovery-2.0.0.exe SHA256`
-dans un terminal : l'empreinte doit être celle écrite sous la version.
+dans un terminal : l'empreinte doit être `c935803990d2852b6fdbd567b33d2cf4d479293e958ba8425fe6694c94acf9bf`.
 
 Au premier lancement, Windows affiche sans doute un avertissement : le programme n'est pas signé numériquement (un
 certificat coûte cher pour un petit projet gratuit). Cliquez sur « Informations complémentaires » puis « Exécuter quand
@@ -92,11 +92,11 @@ everything; photos are in `photos/`. The script is here: [tools/quentry_recovery
 
 ### The Windows program
 
-Download `Quentry-Recovery-2.0.0.exe` from the [Releases](https://github.com/Idento/Quentry/releases/latest) page and run
+Download [`Quentry-Recovery-2.0.0.exe`](https://github.com/Idento/Quentry/raw/main/Quentry-Recovery-2.0.0.exe) and run
 it. Nothing to install.
 
 To check the file is the one published here, run `certutil -hashfile Quentry-Recovery-2.0.0.exe SHA256` in a terminal:
-the fingerprint must match the one under the release.
+the fingerprint must be `c935803990d2852b6fdbd567b33d2cf4d479293e958ba8425fe6694c94acf9bf`.
 
 On first launch Windows will probably show a warning: the program is not digitally signed (a certificate is expensive for
 a small free project). Click "More info" then "Run anyway". You can also build it yourself from the code (see
