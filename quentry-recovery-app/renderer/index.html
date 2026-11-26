@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:">
+    <title>Quentry Recovery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="fonts.css">
+</head>
+
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" />
+                    <path d="M9 7h6M9 11h6M9 15h4" />
+                </svg>
+                <h1>Quentry Recovery</h1>
+            </div>
+            <span class="version">v2.0.0</span>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Step 1: File Selection -->
+            <section id="step-file" class="step active">
+                <div class="step-content">
+                    <div class="icon-large">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                            <path d="M12 18v-6M9 15l3 3 3-3" />
+                        </svg>
+                    </div>
+                    <h2>Choisissez votre fichier de sauvegarde</h2>
+                    <p class="subtitle">Le fichier .qb créé par Quentry (Réglages &gt; Sauvegarde), par exemple « Quentry-sauvegarde-2026-11-26-13h41.qb ».</p>
+                    <p class="subtitle">Votre téléphone est perdu ? Cherchez ce fichier là où vous l'aviez copié ou envoyé : Google Drive, e-mail, clé USB ou ce PC.</p>
+
+                    <button id="btn-select-file" class="btn btn-primary btn-large">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="17 8 12 3 7 8" />
+                            <line x1="12" y1="3" x2="12" y2="15" />
+                        </svg>
+                        Choisir un fichier
+                    </button>
+
+                    <div id="file-info" class="file-info hidden">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                            <polyline points="14 2 14 8 20 8" />
+                        </svg>
+                        <span id="file-name"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: PIN Entry -->
+            <section id="step-pin" class="step">
+                <div class="step-content">
+                    <div class="icon-large">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.5">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            <circle cx="12" cy="16" r="1" />
+                        </svg>
+                    </div>
+                    <h2>Entrez votre phrase de sauvegarde</h2>
+                    <p class="subtitle">Tapez les 6 mots notés quand vous avez fait la sauvegarde. Ancienne sauvegarde qui demandait un PIN ou un mot de passe ? Tapez-le à la place.</p>
+
+                    <div class="pin-input-container">
+                        <input type="password" id="pin-input" class="pin-input" placeholder="6 mots, ou PIN" autocomplete="off">
+                        <button id="btn-toggle-pin" class="btn-icon" title="Afficher/masquer">
+                            <svg id="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                <circle cx="12" cy="12" r="3" />
+                            </svg>
+                            <svg id="icon-eye-off" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2">
+                                <path
+                                    d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                                <line x1="1" y1="1" x2="23" y2="23" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div id="error-message" class="error-message hidden"></div>
+
+                    <div class="btn-group">
+                        <button id="btn-back-file" class="btn btn-secondary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <line x1="19" y1="12" x2="5" y2="12" />
+                                <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                            Retour
+                        </button>
+                        <button id="btn-decrypt" class="btn btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+                            </svg>
+                            Déverrouiller
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Loading -->
+            <section id="step-loading" class="step">
+                <div class="step-content">
+                    <div class="loader"></div>
+                    <h2 id="loading-title">Déchiffrement en cours…</h2>
+                    <p id="loading-message" class="subtitle">Veuillez patienter</p>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <p id="progress-text" class="progress-text">0%</p>
+                </div>
+            </section>
+
+            <!-- Step 4: Notes View -->
+            <section id="step-notes" class="step">
+                <div class="notes-header">
+                    <div class="notes-tabs" role="tablist">
+                        <button id="tab-notes" class="tab-btn active" role="tab" aria-selected="true">
+                            <span class="tab-label">Notes</span>
+                            <span id="tab-notes-count" class="tab-count">0</span>
+                        </button>
+                        <button id="tab-templates" class="tab-btn hidden" role="tab" aria-selected="false">
+                            <span class="tab-label">Modèles</span>
+                            <span id="tab-templates-count" class="tab-count">0</span>
+                        </button>
+                        <button id="tab-trash" class="tab-btn hidden" role="tab" aria-selected="false">
+                            <span class="tab-label">Corbeille</span>
+                            <span id="tab-trash-count" class="tab-count">0</span>
+                        </button>
+                    </div>
+                    <div class="notes-actions">
+                        <button id="btn-export-folder" title="Notes en texte et en pages web, photos, modèles, corbeille et un index.html" class="btn btn-primary btn-small">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="16" y1="13" x2="8" y2="13" />
+                                <line x1="16" y1="17" x2="8" y2="17" />
+                            </svg>
+                            Enregistrer notes et photos
+                        </button>
+                        <button id="btn-new-file" class="btn btn-secondary btn-small">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                                <line x1="12" y1="18" x2="12" y2="12" />
+                                <line x1="9" y1="15" x2="15" y2="15" />
+                            </svg>
+                            Ouvrir une autre sauvegarde
+                        </button>
+                        <button id="btn-export-json" class="btn btn-secondary btn-small">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            Export technique (JSON)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="notes-container">
+                    <div class="notes-list" id="notes-list"></div>
+                    <div class="note-preview" id="note-preview">
+                        <div class="preview-placeholder">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                <polyline points="14 2 14 8 20 8" />
+                            </svg>
+                            <p>Sélectionnez une note pour la visualiser</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <span id="toast-message"></span>
+        </div>
+    </div>
+
+    <script src="texte.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

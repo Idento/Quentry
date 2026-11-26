@@ -1,0 +1,60 @@
+/* Fonts configuration for Quentry Recovery */
+/* Place .ttf files in ../assets/fonts/ and uncomment the @font-face rules */
+
+/* 
+   To add local fonts:
+   1. Create folder: quentry-recovery-app/assets/fonts/
+   2. Add these files:
+      - Inter-Regular.ttf
+      - Lora_400Regular.ttf
+      - Merriweather_400Regular.ttf
+      - PlayfairDisplay_400Regular.ttf
+      - CrimsonPro_400Regular.ttf
+   3. Uncomment the @font-face rules below
+*/
+
+/*
+@font-face {
+    font-family: 'Inter';
+    src: url('../assets/fonts/Inter-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Lora';
+    src: url('../assets/fonts/Lora_400Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Merriweather';
+    src: url('../assets/fonts/Merriweather_400Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('../assets/fonts/PlayfairDisplay_400Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Crimson Pro';
+    src: url('../assets/fonts/CrimsonPro_400Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+*/
+
+/* Fallback font stacks (used if local fonts not available) */
+:root {
+    --font-inter: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-lora: 'Lora', Georgia, 'Times New Roman', serif;
+    --font-merriweather: 'Merriweather', Georgia, 'Times New Roman', serif;
+    --font-playfair: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-crimson: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+}

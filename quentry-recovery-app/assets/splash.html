@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Image d'attente de l'exe portable (splash.bmp), affichée pendant que Windows prépare les fichiers de l'appli.
+     Rendue en PNG par Chrome sans fenêtre, puis convertie en BMP (format demandé par electron-builder). -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 560px; height: 240px; background: #0f0f17; font-family: "Segoe UI", sans-serif; color: #f2f2f5; }
+  .cadre { width: 560px; height: 240px; border: 2px solid #6c63ff; border-radius: 0; padding: 34px 40px; }
+  .titre { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 600; }
+  .titre svg { color: #6c63ff; }
+  .phrase { margin-top: 26px; font-size: 21px; }
+  .aide { margin-top: 12px; font-size: 16px; color: #a9a9b8; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="cadre">
+  <div class="titre">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
+    Quentry Recovery
+  </div>
+  <div class="phrase">Ouverture en cours…</div>
+  <div class="aide">Merci de patienter.<br>Opening, please wait.</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+    "name": "quentry-recovery",
+    "version": "2.0.0",
+    "description": "Récupération facile de vos notes Quentry sécurisées",
+    "main": "main.js",
+    "scripts": {
+        "start": "electron .",
+        "build": "electron-builder",
+        "build:win": "electron-builder --win",
+        "test": "node --test test/phrase.test.js test/recovery.test.js test/version.test.js test/texte.test.js"
+    },
+    "author": "Quentry",
+    "license": "MIT",
+    "devDependencies": {
+        "electron": "^45.5.0",
+        "electron-builder": "^26.18.0"
+    },
+    "build": {
+        "appId": "com.quentry.recovery",
+        "productName": "Quentry Recovery",
+        "directories": {
+            "output": "dist"
+        },
+        "files": [
+            "**/*",
+            "!**/node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+            "!**/node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+            "!**/node_modules/.bin",
+            "!test/**",
+            "!assets/splash.*"
+        ],
+        "win": {
+            "target": "portable",
+            "icon": "assets/icon.png",
+            "signAndEditExecutable": false
+        },
+        "portable": {
+            "artifactName": "Quentry-Recovery-${version}.exe",
+            "splashImage": "assets/splash.bmp"
+        },
+        "electronLanguages": [
+            "fr",
+            "en-US"
+        ]
+    }
+}
